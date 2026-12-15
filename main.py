@@ -20,7 +20,7 @@ REPLICATE_HEADERS = {
 
 def generate_concept_and_seo():
     """1단계: Gemini API로 시즌 트렌드 기반 포스터 기획 및 Etsy SEO 생성"""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={GEMINI_API_KEY}"
     prompt = """
     You are an Etsy POD bestseller strategist. Create ONE unique, high-converting poster concept for the upcoming spring home decor & housewarming season (Japandi, Mid-century modern, or Minimalist Botanical style).
     Return ONLY valid JSON with these exact keys:
