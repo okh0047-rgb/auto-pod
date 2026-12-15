@@ -1,0 +1,28 @@
+name: Auto POD Poster Publisher
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 매일 오전 9시 (KST) 자동 실행
+  workflow_dispatch:     # 수동 즉시 실행 버튼 활성화
+
+jobs:
+  run-pod-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run POD Automation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          PRINTIFY_API_TOKEN: ${{ secrets.PRINTIFY_API_TOKEN }}
+        run: python main.py
