@@ -40,4 +40,9 @@ def catalog():
 
 
 if __name__ == "__main__":
-    catalog()
+    import artwork
+    from pathlib import Path
+    shop, provider, variant, size = catalog()
+    for p in Path("approved").glob("*.pod"):
+        meta, img = artwork.unpack(p, os.environ["POD_ART_KEY"])
+        print("Approved poster", img.size, "encoded length", len(artwork.render(img, size)))
