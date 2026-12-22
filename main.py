@@ -1,9 +1,14 @@
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 import artwork
 import os
 import re
 import requests
+
+
+# One-time publishing pause. The normal 00:00 UTC run is 09:00 in Seoul.
+RESUME_AT_UTC = datetime(2026, 12, 27, tzinfo=timezone.utc)
 
 
 def api(path, data=None, page=None):
@@ -95,6 +100,9 @@ def validate_product(item, variant, title):
 
 
 def run(live):
+    if live and datetime.now(timezone.utc) < RESUME_AT_UTC:
+        print("Publishing paused until 2026-12-27 09:00 KST. No poster claimed.")
+        return
     path = next_poster()
     if not path:
         print("No new approved posters")

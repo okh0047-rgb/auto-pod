@@ -1,6 +1,28 @@
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 from main import catalog
+
+
+class PublishingPauseTests(unittest.TestCase):
+    @patch("main.next_poster", return_value=None)
+    @patch("main.datetime")
+    def test_pause_ends_at_0900_seoul(self, clock, queue):
+        import main
+        clock.now.return_value = datetime(2026, 12, 26, 23, 59, 59, tzinfo=timezone.utc)
+        main.run(live=True)
+        queue.assert_not_called()
+        clock.now.return_value = datetime(2026, 12, 27, 0, 0, tzinfo=timezone.utc)
+        main.run(live=True)
+        queue.assert_called_once_with()
+
+    @patch("main.next_poster", return_value=None)
+    @patch("main.datetime")
+    def test_pause_does_not_repeat_next_year(self, clock, queue):
+        import main
+        clock.now.return_value = datetime(2027, 12, 25, tzinfo=timezone.utc)
+        main.run(live=True)
+        queue.assert_called_once_with()
 
 
 class CatalogTests(unittest.TestCase):
